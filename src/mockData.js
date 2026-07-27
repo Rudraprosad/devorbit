@@ -1,0 +1,150 @@
+// mockData.js
+export const DASHBOARD_DATA = {
+  stats: {
+    activeJobs: 5,
+    tasksDue: 4,
+    pendingPayments: "$3,200",
+    overdueJobs: 2,
+    completedThisMonth: 3,
+    avgCompletionRate: 72,
+  },
+
+  // ── Jobs ─────────────────────────────────────────────────────────────────
+  // Fields: jobId, clientName, category, deadline, status, paymentAmount,
+  //         paymentStatus, taskCompletionPct
+  jobs: [
+    {
+      jobId: "JOB-001",
+      title: "Logo Design for Cafe",
+      clientName: "Brew & Bean",
+      category: "Graphic Design",
+      deadline: "2026-05-20",
+      status: "Active",
+      paymentAmount: 500,
+      paymentStatus: "Pending",
+      taskCompletionPct: 60,
+      notes: "Deliver editable AI + PNG export. Brand colours: earthy tones.",
+    },
+    {
+      jobId: "JOB-002",
+      title: "Landing Page UI",
+      clientName: "TechFlow",
+      category: "Web Design",
+      deadline: "2026-04-17",   // past → overdue
+      status: "Overdue",
+      paymentAmount: 1200,
+      paymentStatus: "Pending",
+      taskCompletionPct: 35,
+      notes: "Responsive design. Figma handoff required.",
+    },
+    {
+      jobId: "JOB-003",
+      title: "App Icon Set",
+      clientName: "Nova Games",
+      category: "Illustration",
+      deadline: "2026-04-10",
+      status: "Completed",
+      paymentAmount: 300,
+      paymentStatus: "Paid",
+      taskCompletionPct: 100,
+      notes: "48 icons delivered. Approved by client.",
+    },
+    {
+      jobId: "JOB-004",
+      title: "Brand Identity Package",
+      clientName: "Lumina Studios",
+      category: "Branding",
+      deadline: "2026-05-30",
+      status: "Active",
+      paymentAmount: 2500,
+      paymentStatus: "Partially Paid",
+      taskCompletionPct: 45,
+      notes: "Logo, business card, letterhead. Phase 1 complete.",
+    },
+    {
+      jobId: "JOB-005",
+      title: "Product Photography Edit",
+      clientName: "MarketMize",
+      category: "Photo Editing",
+      deadline: "2026-04-15",   // past → overdue
+      status: "Overdue",
+      paymentAmount: 400,
+      paymentStatus: "Pending",
+      taskCompletionPct: 20,
+      notes: "30 product images. Clipping path + background removal.",
+    },
+    {
+      jobId: "JOB-006",
+      title: "Social Media Kit",
+      clientName: "Bloom Retail",
+      category: "Graphic Design",
+      deadline: "2026-06-05",
+      status: "Active",
+      paymentAmount: 750,
+      paymentStatus: "Pending",
+      taskCompletionPct: 10,
+      notes: "Instagram, Facebook, LinkedIn templates.",
+    },
+    {
+      jobId: "JOB-007",
+      title: "E-commerce Homepage Redesign",
+      clientName: "UrbanCart",
+      category: "Web Design",
+      deadline: "2026-04-28",
+      status: "Active",
+      paymentAmount: 1800,
+      paymentStatus: "Invoiced",
+      taskCompletionPct: 80,
+      notes: "Shopify theme. Mobile-first approach.",
+    },
+    {
+      jobId: "JOB-008",
+      title: "Explainer Animation",
+      clientName: "FinEdu",
+      category: "Motion Design",
+      deadline: "2026-04-10",
+      status: "Completed",
+      paymentAmount: 950,
+      paymentStatus: "Paid",
+      taskCompletionPct: 100,
+      notes: "60-second 2D animation. Script approved.",
+    },
+  ],
+
+  // ── Notifications ─────────────────────────────────────────────────────────
+  // priority: high | medium | low  | type: deadline | payment | message | system
+  notifications: [
+    { id: 1, type: "deadline", text: "JOB-002 (Landing Page UI) is overdue by 1 day!", priority: "high", timestamp: "2026-04-18T09:00:00" },
+    { id: 2, type: "payment",  text: "Payment pending: Invoice #I1021 — $1,200 from TechFlow", priority: "high", timestamp: "2026-04-18T08:30:00" },
+    { id: 3, type: "message",  text: "New message from Lumina Studios (2 unread)", priority: "medium", timestamp: "2026-04-17T16:45:00" },
+    { id: 4, type: "deadline", text: "JOB-007 (UrbanCart) deadline in 10 days", priority: "medium", timestamp: "2026-04-18T07:00:00" },
+    { id: 5, type: "system",   text: "Profile completion at 80% — add portfolio link", priority: "low", timestamp: "2026-04-16T12:00:00" },
+  ],
+
+  // ── Tasks ─────────────────────────────────────────────────────────────────
+  tasks: [
+    { id: 101, text: "Send first draft to Brew & Bean", jobId: "JOB-001", due: "Tomorrow",  status: "Open",        completionPct: 0 },
+    { id: 102, text: "Revise colour palette — Lumina Studios", jobId: "JOB-004", due: "3 days",    status: "In Progress", completionPct: 50 },
+    { id: 103, text: "Final export files — Nova Games", jobId: "JOB-003", due: "Done",      status: "Completed",   completionPct: 100 },
+    { id: 104, text: "Background removal batch 1 — MarketMize", jobId: "JOB-005", due: "Overdue",   status: "Overdue",     completionPct: 20 },
+    { id: 105, text: "Mobile responsive QA — UrbanCart", jobId: "JOB-007", due: "1 week",    status: "Open",        completionPct: 0 },
+    { id: 106, text: "Gather Instagram dimensions — Bloom Retail", jobId: "JOB-006", due: "2 weeks",   status: "Open",        completionPct: 0 },
+  ],
+
+  // ── Earnings ──────────────────────────────────────────────────────────────
+  earnings: {
+    thisMonth: "$5,400",
+    pending: "$3,200",
+    completed: "$18,500",
+    totalInvoiced: "$21,700",
+    avgJobValue: "$906",
+    history: [
+      { id: "I1021", clientName: "TechFlow",       jobId: "JOB-002", status: "Pending",        amount: 1200, date: "2026-04-17", category: "Web Design" },
+      { id: "I1022", clientName: "MarketMize",     jobId: "JOB-005", status: "Pending",        amount: 400,  date: "2026-04-15", category: "Photo Editing" },
+      { id: "I1023", clientName: "Lumina Studios", jobId: "JOB-004", status: "Partially Paid", amount: 2500, date: "2026-04-14", category: "Branding" },
+      { id: "I1017", clientName: "Nova Games",     jobId: "JOB-003", status: "Paid",           amount: 800,  date: "2026-04-01", category: "Illustration" },
+      { id: "I1018", clientName: "FinEdu",         jobId: "JOB-008", status: "Paid",           amount: 950,  date: "2026-04-10", category: "Motion Design" },
+      { id: "I1012", clientName: "UrbanCart",      jobId: "JOB-007", status: "Invoiced",       amount: 1800, date: "2026-03-20", category: "Web Design" },
+    ],
+  },
+};
